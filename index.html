@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מסע ההריון · כהן קרן</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Suez+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f7f2ea;
+      --cream-deep: #ede4d6;
+      --sage: #5c7a62;
+      --sage-light: #8fa894;
+      --terracotta: #b85c38;
+      --terracotta-soft: #d4846a;
+      --forest: #1e2f22;
+      --gold: #c9a227;
+      --gold-soft: #e8d48a;
+      --postpartum: #6b5b7a;
+      --white: #fffcf8;
+      --shadow: rgba(30, 47, 34, 0.12);
+      --done: #4a8f5c;
+      --pending: #b85c38;
+      --radius: 20px;
+      --font-display: 'Suez One', serif;
+      --font-body: 'Assistant', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--forest);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Decorative blobs */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      animation: float 12s ease-in-out infinite;
+    }
+    .blob-1 { width: 420px; height: 420px; background: var(--sage-light); opacity: 0.25; top: -120px; left: -100px; }
+    .blob-2 { width: 350px; height: 350px; background: var(--terracotta-soft); opacity: 0.18; bottom: 10%; right: -80px; animation-delay: -4s; }
+    .blob-3 { width: 280px; height: 280px; background: var(--gold-soft); opacity: 0.2; top: 40%; left: 30%; animation-delay: -8s; }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(20px, -30px) scale(1.05); }
+      66% { transform: translate(-15px, 20px) scale(0.95); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1.25rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 0 2rem;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white);
+      border: 1px solid var(--cream-deep);
+      padding: 0.45rem 1.1rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--sage);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: rise 0.8s ease forwards 0.2s;
+      box-shadow: 0 4px 24px var(--shadow);
+    }
+
+    .hero-badge svg { width: 18px; height: 18px; }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--forest);
+      opacity: 0;
+      animation: rise 0.9s ease forwards 0.4s;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--terracotta);
+      display: block;
+      font-size: 0.55em;
+      margin-top: 0.3em;
+    }
+
+    .hero-sub {
+      margin-top: 1.2rem;
+      font-size: 1.1rem;
+      color: var(--sage);
+      max-width: 480px;
+      opacity: 0;
+      animation: rise 0.9s ease forwards 0.6s;
+    }
+
+    /* Progress ring */
+    .progress-section {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0;
+      animation: rise 0.9s ease forwards 0.8s;
+    }
+
+    .progress-ring-wrap {
+      position: relative;
+      width: 140px;
+      height: 140px;
+    }
+
+    .progress-ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 100%;
+      height: 100%;
+    }
+
+    .progress-ring-bg {
+      fill: none;
+      stroke: var(--cream-deep);
+      stroke-width: 8;
+    }
+
+    .progress-ring-fill {
+      fill: none;
+      stroke: url(#ringGradient);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 377;
+      stroke-dashoffset: 377;
+      transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .progress-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progress-week {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--terracotta);
+      line-height: 1;
+    }
+
+    .progress-label {
+      font-size: 0.75rem;
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat {
+      text-align: center;
+      background: var(--white);
+      padding: 0.75rem 1.4rem;
+      border-radius: 14px;
+      box-shadow: 0 2px 16px var(--shadow);
+      min-width: 90px;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--forest);
+    }
+
+    .stat-num.done { color: var(--done); }
+    .stat-num.pending { color: var(--pending); }
+
+    .stat-txt {
+      font-size: 0.78rem;
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    /* Doctor info card */
+    .info-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      margin: 2rem 0 2.5rem;
+      box-shadow: 0 8px 40px var(--shadow);
+      border-right: 4px solid var(--sage);
+      opacity: 0;
+      animation: rise 0.8s ease forwards 1s;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .info-item label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sage-light);
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+
+    .info-item span {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Toolbar: search + filters */
+    .toolbar {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 100;
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      border-radius: 100px;
+      box-shadow: 0 4px 24px var(--shadow);
+      border: 2px solid transparent;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--sage-light);
+      box-shadow: 0 6px 32px var(--shadow);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 1.1rem;
+      width: 18px;
+      height: 18px;
+      color: var(--sage-light);
+      pointer-events: none;
+    }
+
+    .search-input {
+      font-family: var(--font-body);
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 0.85rem 2.8rem 0.85rem 2.6rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--forest);
+      border-radius: 100px;
+      outline: none;
+    }
+
+    .search-input::placeholder { color: var(--sage-light); opacity: 0.85; }
+
+    .search-input::-webkit-search-cancel-button { display: none; }
+
+    .search-clear {
+      position: absolute;
+      left: 0.65rem;
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background: var(--cream-deep);
+      color: var(--sage);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .search-clear.visible { display: flex; }
+    .search-clear:hover { background: var(--sage-light); color: var(--white); }
+
+    .search-meta {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--sage);
+      min-height: 1.2em;
+    }
+
+    .search-meta:empty { display: none; }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0.75rem;
+      background: rgba(247, 242, 234, 0.88);
+      backdrop-filter: blur(12px);
+      border-radius: 100px;
+      box-shadow: 0 4px 24px var(--shadow);
+    }
+
+    .filter-btn {
+      font-family: var(--font-body);
+      border: none;
+      background: transparent;
+      padding: 0.55rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--sage);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover { background: var(--cream-deep); }
+
+    .filter-btn.active {
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-right: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      right: 7px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--sage-light), var(--terracotta-soft), var(--postpartum));
+      border-radius: 3px;
+    }
+
+    .trimester-label {
+      position: relative;
+      margin: 2.5rem 0 1.5rem;
+      padding-right: 2.5rem;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: all 0.7s ease;
+    }
+
+    .trimester-label.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .trimester-label span {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--forest);
+      background: var(--cream);
+      padding: 0.2rem 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .trimester-label::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      background: var(--forest);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      border: 3px solid var(--cream);
+      z-index: 3;
+    }
+
+    .trimester-label.postpartum span { color: var(--postpartum); }
+    .trimester-label.postpartum::after { background: var(--postpartum); }
+
+    /* Visit card */
+    .visit {
+      position: relative;
+      margin-bottom: 1.25rem;
+      padding-right: 2.5rem;
+      opacity: 0;
+      transform: translateX(30px);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .visit.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .visit::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 1.4rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--sage-light);
+      z-index: 2;
+      transition: all 0.4s ease;
+    }
+
+    .visit.done::before {
+      background: var(--done);
+      border-color: var(--done);
+      box-shadow: 0 0 0 4px rgba(74, 143, 92, 0.2);
+    }
+
+    .visit.current::before {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      animation: pulse 2s ease infinite;
+      box-shadow: 0 0 0 4px rgba(184, 92, 56, 0.25);
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(184, 92, 56, 0.25); }
+      50% { box-shadow: 0 0 0 10px rgba(184, 92, 56, 0.08); }
+    }
+
+    .visit-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      box-shadow: 0 4px 24px var(--shadow);
+      border: 1px solid transparent;
+      transition: all 0.35s ease;
+      cursor: default;
+    }
+
+    .visit:hover .visit-card {
+      transform: translateX(-4px);
+      box-shadow: 0 12px 40px var(--shadow);
+      border-color: var(--cream-deep);
+    }
+
+    .visit.done .visit-card {
+      border-right: 3px solid var(--done);
+    }
+
+    .visit.current .visit-card {
+      border-right: 3px solid var(--terracotta);
+    }
+
+    .visit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .visit-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .visit-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--forest);
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 0.15rem 0.35rem;
+      margin: -0.15rem -0.35rem;
+      transition: background 0.2s ease;
+    }
+
+    .visit-name:hover {
+      background: var(--cream);
+    }
+
+    .visit-name.customized {
+      color: var(--terracotta);
+    }
+
+    .edit-name-btn {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--sage-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .visit-card:hover .edit-name-btn,
+    .edit-name-btn:focus-visible {
+      opacity: 1;
+    }
+
+    .edit-name-btn:hover {
+      background: var(--cream-deep);
+      color: var(--terracotta);
+    }
+
+    .edit-name-btn svg { width: 14px; height: 14px; }
+
+    .visit-name-input {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--forest);
+      flex: 1;
+      min-width: 0;
+      border: 2px solid var(--sage-light);
+      border-radius: 10px;
+      padding: 0.35rem 0.55rem;
+      background: var(--white);
+      outline: none;
+      box-shadow: 0 2px 12px var(--shadow);
+    }
+
+    .visit-name-input:focus {
+      border-color: var(--terracotta);
+    }
+
+    .visit-weeks {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--cream);
+      color: var(--sage);
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .visit.postpartum .visit-weeks {
+      background: rgba(107, 91, 122, 0.12);
+      color: var(--postpartum);
+    }
+
+    .visit-purpose {
+      font-size: 0.88rem;
+      color: var(--sage);
+      margin-bottom: 0.75rem;
+    }
+
+    .visit-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .visit-date {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .visit-date svg { width: 14px; height: 14px; opacity: 0.6; }
+
+    .status-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 100px;
+    }
+
+    .status-badge.done {
+      background: rgba(74, 143, 92, 0.12);
+      color: var(--done);
+    }
+
+    .status-badge.pending {
+      background: rgba(184, 92, 56, 0.1);
+      color: var(--pending);
+    }
+
+    .status-badge.current {
+      background: rgba(184, 92, 56, 0.18);
+      color: var(--terracotta);
+    }
+
+    .done-date {
+      font-size: 0.78rem;
+      color: var(--done);
+      font-weight: 600;
+    }
+
+    .toggle-btn {
+      margin-right: auto;
+      background: none;
+      border: 1.5px solid var(--cream-deep);
+      border-radius: 10px;
+      padding: 0.3rem 0.7rem;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--sage);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .toggle-btn:hover {
+      background: var(--cream);
+      border-color: var(--sage-light);
+    }
+
+    .visit.hidden { display: none; }
+
+    .no-results {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 24px var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .no-results.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .no-results-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .no-results h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--forest);
+      margin-bottom: 0.4rem;
+    }
+
+    .no-results p {
+      color: var(--sage);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      color: var(--sage-light);
+      font-size: 0.82rem;
+    }
+
+    footer a { color: var(--terracotta); text-decoration: none; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll hint */
+    .scroll-hint {
+      margin-top: 2rem;
+      opacity: 0;
+      animation: rise 0.8s ease forwards 1.2s, bounce 2s ease infinite 2s;
+    }
+
+    .scroll-hint svg {
+      width: 28px;
+      height: 28px;
+      color: var(--sage-light);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    @media (max-width: 600px) {
+      .timeline { padding-right: 1.5rem; }
+      .visit { padding-right: 2rem; }
+      .filters { border-radius: 16px; }
+      .search-box { border-radius: 16px; }
+      .search-input { border-radius: 16px; }
+      .hero { min-height: auto; padding-top: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        כללית · מרפאת נשים חולון
+      </div>
+      <h1>
+        מסע ההריון
+        <em>כהן קרן</em>
+      </h1>
+      <p class="hero-sub">בדיקות רפואיות ומעקב עד הלידה — ד"ר נלי אליגר, מ.ר. נשים</p>
+
+      <div class="progress-section">
+        <div class="progress-ring-wrap">
+          <svg viewBox="0 0 140 140">
+            <defs>
+              <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#5c7a62"/>
+                <stop offset="100%" stop-color="#b85c38"/>
+              </linearGradient>
+            </defs>
+            <circle class="progress-ring-bg" cx="70" cy="70" r="60"/>
+            <circle class="progress-ring-fill" id="progressRing" cx="70" cy="70" r="60"/>
+          </svg>
+          <div class="progress-center">
+            <span class="progress-week" id="weekDisplay">—</span>
+            <span class="progress-label">שבוע הריון</span>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-num done" id="doneCount">0</div>
+            <div class="stat-txt">בוצעו</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num pending" id="pendingCount">0</div>
+            <div class="stat-txt">ממתינות</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="totalCount">0</div>
+            <div class="stat-txt">סה״כ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </div>
+    </header>
+
+    <section class="info-card">
+      <div class="info-item">
+        <label>רופא/ה מטפל/ת</label>
+        <span>ד"ר נלי אליגר — מ.ר. נשים</span>
+      </div>
+      <div class="info-item">
+        <label>מרפאה</label>
+        <span>מרכז בריאות הנשים, רפאל איתן 4, חולון</span>
+      </div>
+      <div class="info-item">
+        <label>סוג דם</label>
+        <span>A · RH חיובי</span>
+      </div>
+      <div class="info-item">
+        <label>תאריך מסמך</label>
+        <span>12/05/2026</span>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input
+          type="search"
+          class="search-input"
+          id="searchInput"
+          placeholder="חיפוש בדיקות, תאריכים, שבועות..."
+          autocomplete="off"
+          enterkeyhint="search"
+        >
+        <button type="button" class="search-clear" id="searchClear" aria-label="נקה חיפוש">×</button>
+      </div>
+      <nav class="filters" role="tablist">
+        <button class="filter-btn active" data-filter="all">הכל</button>
+        <button class="filter-btn" data-filter="current">עכשיו</button>
+        <button class="filter-btn" data-filter="pending">ממתינות</button>
+        <button class="filter-btn" data-filter="done">בוצעו</button>
+        <button class="filter-btn" data-filter="postpartum">משכב לידה</button>
+      </nav>
+      <p class="search-meta" id="searchMeta"></p>
+    </div>
+
+    <div class="no-results" id="noResults">
+      <div class="no-results-icon">🔍</div>
+      <h3>לא נמצאו תוצאות</h3>
+      <p>נסו מילה אחרת — שם בדיקה, תאריך, שבוע הריון</p>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+
+    <footer>
+      <p>מסמך רפואי מקורי — כללית · מידע לצורך מעקב אישי בלבד</p>
+      <p style="margin-top:0.4rem">נוצר באהבה 💚</p>
+    </footer>
+  </div>
+
+  <script>
+    const LMP = new Date(2026, 0, 18); // תאריך LMP משוער
+    const TODAY = new Date(2026, 5, 28);
+
+    function parseWeeks(str) {
+      if (!str || str.includes('מהלידה')) return null;
+      const m = str.match(/([\d.]+)\s*-\s*([\d.]+)/);
+      if (!m) return null;
+      return { min: parseFloat(m[1]), max: parseFloat(m[2]) };
+    }
+
+    function getCurrentWeek() {
+      const diff = TODAY - LMP;
+      return Math.floor(diff / (7 * 24 * 60 * 60 * 1000));
+    }
+
+    function isCurrent(weeks) {
+      if (!weeks) return false;
+      const w = getCurrentWeek();
+      return w >= weeks.min && w <= weeks.max;
+    }
+
+    function isPast(weeks, toDate) {
+      if (toDate) {
+        const [d, m, y] = toDate.split('/').map(Number);
+        const end = new Date(y, m - 1, d);
+        return TODAY > end;
+      }
+      if (!weeks) return false;
+      return getCurrentWeek() > weeks.max;
+    }
+
+    const visits = [
+      // שליש ראשון
+      { trimester: 'first', weeks: '0-12', name: 'סינון למחלות תורשתיות', purpose: 'איתור מחלות תורשתיות בעובר', from: '18/01/2026', to: '12/04/2026', done: true, doneDate: '12/04/2026' },
+      { trimester: 'first', weeks: '6-8', name: 'בדיקת רופא', purpose: 'לוודא תקינות המשך ההריון', from: '01/03/2026', to: '15/03/2026', done: true, doneDate: '15/03/2026' },
+      { trimester: 'first', weeks: '6-12', name: 'מעקב אחות', purpose: 'לוודא תקינות המשך ההריון', from: '01/03/2026', to: '12/04/2026', done: true, doneDate: '23/03/2026' },
+      { trimester: 'first', weeks: '7-10', name: 'ספירת דם', purpose: 'איתור חוסר דם (אנמיה)', from: '08/03/2026', to: '29/03/2026', done: true, doneDate: '23/03/2026' },
+      { trimester: 'first', weeks: '7-10', name: 'סוג דם ו-RH', purpose: 'איתור RH שלילי', from: '08/03/2026', to: '29/03/2026', done: true, doneDate: '23/03/2026' },
+      { trimester: 'first', weeks: '7-10', name: 'בדיקת Coombs', purpose: 'איתור נוגדנים', from: '08/03/2026', to: '29/03/2026', done: true, doneDate: '23/03/2026' },
+      { trimester: 'first', weeks: '7-10', name: 'בדיקת שתן', purpose: 'שלילת זיהום בדרכי השתן', from: '08/03/2026', to: '29/03/2026', done: true, doneDate: '23/03/2026' },
+      { trimester: 'first', weeks: '7-10', name: 'סוכר צום', purpose: 'איתור סוכרת טרום-הריונית', from: '08/03/2026', to: '29/03/2026', done: true, doneDate: '23/03/2026' },
+      { trimester: 'first', weeks: '7-10', name: 'Hepatitis Bs Ag', purpose: 'איתור נוגדנים לדלקת כבד B', from: '08/03/2026', to: '29/03/2026', done: true, doneDate: '23/03/2026' },
+      { trimester: 'first', weeks: '7-10', name: 'VDRL (TPHA)', purpose: 'איתור נוגדנים לעגבת', from: '08/03/2026', to: '29/03/2026', done: true, doneDate: '29/03/2026' },
+      { trimester: 'first', weeks: '7-10', name: 'אולטרסאונד', purpose: 'קביעת גיל ההריון ומספר עוברים', from: '08/03/2026', to: '29/03/2026', done: true, doneDate: '29/03/2026' },
+      { trimester: 'first', weeks: '11-13.6', name: 'CVS — דגימת סיסי השליה', purpose: 'בדיקה כרומוזומלית/גנטית', from: '05/04/2026', to: '25/04/2026', done: true, doneDate: '25/04/2026' },
+      { trimester: 'first', weeks: '11-13.6', name: 'שקיפות צווארית (NT)', purpose: 'סינון מוקדם לתסמונת Down', from: '05/04/2026', to: '25/04/2026', done: true, doneDate: '25/04/2026' },
+      { trimester: 'first', weeks: '11-13.6', name: 'סינון שליש ראשון', purpose: 'סינון מוקדם לתסמונת Down', from: '05/04/2026', to: '25/04/2026', done: true },
+      { trimester: 'first', weeks: '13-17', name: 'סונוגרמיה אנטומית מוקדמת', purpose: 'איתור מומים מולדים (לא בסל)', from: '19/04/2026', to: '17/05/2026', done: true },
+
+      // שליש שני
+      { trimester: 'second', weeks: '15-19', name: 'מעקב אחות', purpose: 'לוודא תקינות המשך ההריון', from: '03/05/2026', to: '31/05/2026', done: true, doneDate: '31/05/2026' },
+      { trimester: 'second', weeks: '0-42', name: 'הערכת אלימות במשפחה', purpose: 'הערכת אלימות במשפחה', from: '18/01/2026', to: '08/11/2026', done: false },
+      { trimester: 'second', weeks: '16-20.6', name: 'סינון שליש שני', purpose: 'קביעת סיכון לתסמונת Down', from: '10/05/2026', to: '13/06/2026', done: true },
+      { trimester: 'second', weeks: '16-20', name: 'דקירת מי שפיר', purpose: 'בדיקה כרומוזומלית/גנטית', from: '10/05/2026', to: '07/06/2026', done: true, doneDate: '07/06/2026' },
+      { trimester: 'second', weeks: '18-20', name: 'בדיקת רופא', purpose: 'לוודא תקינות המשך ההריון', from: '24/05/2026', to: '07/06/2026', done: true, doneDate: '07/06/2026' },
+      { trimester: 'second', weeks: '20-24', name: 'סונוגרמיה מערכתית (בסל)', purpose: 'איתור מומים מולדים', from: '07/06/2026', to: '05/07/2026', done: false },
+      { trimester: 'second', weeks: '24-28', name: 'ספירת דם — מעקב', purpose: 'אבחון אנמיה', from: '05/07/2026', to: '02/08/2026', done: false },
+      { trimester: 'second', weeks: '24-28', name: 'מבחן סוכר 50 גרם', purpose: 'איתור סוכרת הריונית', from: '05/07/2026', to: '02/08/2026', done: false },
+      { trimester: 'second', weeks: '25-28', name: 'מעקב אחות', purpose: 'לוודא תקינות המשך ההריון', from: '12/07/2026', to: '02/08/2026', done: false },
+
+      // שליש שלישי
+      { trimester: 'third', weeks: '26-42', name: 'איתור דיכאון', purpose: 'סינון לדיכאון בהריון', from: '19/07/2026', to: '08/11/2026', done: false },
+      { trimester: 'third', weeks: '27-40', name: 'חיסון שעלת', purpose: 'הגנה נגד מחלת השעלת', from: '26/07/2026', to: '25/10/2026', done: false },
+      { trimester: 'third', weeks: '28-32', name: 'בדיקת רופא', purpose: 'לוודא תקינות המשך ההריון', from: '02/08/2026', to: '30/08/2026', done: false },
+      { trimester: 'third', weeks: '30-32', name: 'מעקב אחות', purpose: 'לוודא תקינות המשך ההריון', from: '16/08/2026', to: '30/08/2026', done: false },
+      { trimester: 'third', weeks: '30-34', name: 'אולטרסאונד', purpose: 'הערכת משקל העובר', from: '16/08/2026', to: '13/09/2026', done: false },
+      { trimester: 'third', weeks: '34-36', name: 'בדיקת רופא', purpose: 'לוודא תקינות המשך ההריון', from: '13/09/2026', to: '27/09/2026', done: false },
+      { trimester: 'third', weeks: '34-38', name: 'מעקב אחות', purpose: 'לוודא תקינות המשך ההריון', from: '13/09/2026', to: '11/10/2026', done: false },
+      { trimester: 'third', weeks: '35-38', name: 'תרבית GBS', purpose: 'איתור נשאיות לטיפול אנטיביוטי מניעתי בלידה', from: '20/09/2026', to: '11/10/2026', done: false },
+      { trimester: 'third', weeks: '39-40', name: 'בדיקת רופא', purpose: 'לוודא תקינות המשך ההריון', from: '18/10/2026', to: '25/10/2026', done: false },
+
+      // משכב לידה
+      { trimester: 'postpartum', weeks: '0-8 מהלידה', name: 'מעקב רופא — משכב לידה', purpose: 'מעקב לאחר לידה ותכנון משפחה', from: null, to: null, done: false, postpartum: true },
+      { trimester: 'postpartum', weeks: '0-8 מהלידה', name: 'מעקב אחות — משכב לידה', purpose: 'מעקב אחות לאחר לידה', from: null, to: null, done: false, postpartum: true },
+      { trimester: 'postpartum', weeks: '0-8 מהלידה', name: 'ספירת דם — משכב לידה', purpose: 'איתור חוסר דם', from: null, to: null, done: false, postpartum: true },
+      { trimester: 'postpartum', weeks: '0-8 מהלידה', name: 'איתור דיכאון — משכב לידה', purpose: 'איתור דיכאון לאחר לידה', from: null, to: null, done: false, postpartum: true },
+    ];
+
+    const trimesterLabels = {
+      first: 'שליש ראשון',
+      second: 'שליש שני',
+      third: 'שליש שלישי',
+      postpartum: 'משכב לידה',
+    };
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    const STORAGE_KEY = 'pregnancy-visits-done';
+    const NAMES_STORAGE_KEY = 'pregnancy-visits-names';
+    const DONE_UP_TO_WEEK = 20;
+
+    visits.forEach(v => { v.defaultName = v.name; });
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function loadSavedNames() {
+      try {
+        return JSON.parse(localStorage.getItem(NAMES_STORAGE_KEY)) || {};
+      } catch { return {}; }
+    }
+
+    function saveName(index, name) {
+      const saved = loadSavedNames();
+      saved[index] = name;
+      localStorage.setItem(NAMES_STORAGE_KEY, JSON.stringify(saved));
+    }
+
+    function removeSavedName(index) {
+      const saved = loadSavedNames();
+      delete saved[index];
+      localStorage.setItem(NAMES_STORAGE_KEY, JSON.stringify(saved));
+    }
+
+    function applySavedNames() {
+      const saved = loadSavedNames();
+      visits.forEach((v, i) => {
+        if (saved[i]) v.name = saved[i];
+      });
+    }
+
+    function getSearchText(v) {
+      return [
+        v.name, v.purpose, v.weeks, v.from, v.to,
+        trimesterLabels[v.trimester],
+        v.done ? 'בוצע' : 'ממתין',
+      ].filter(Boolean).join(' ').toLowerCase();
+    }
+
+    function updateVisitDataset(visitEl, i) {
+      const v = visits[i];
+      const weeks = parseWeeks(v.weeks);
+      const current = !v.postpartum && isCurrent(weeks);
+      visitEl.dataset.filter = v.postpartum ? 'postpartum' : (v.done ? 'done' : (current ? 'current' : 'pending'));
+      visitEl.dataset.search = getSearchText(v);
+    }
+
+    function renderVisitName(v, i) {
+      const isCustom = v.name !== v.defaultName;
+      return `
+        <div class="visit-name-wrap">
+          <h3 class="visit-name${isCustom ? ' customized' : ''}" data-index="${i}" title="לחצו לעריכת השם">${escapeHtml(v.name)}</h3>
+          <button type="button" class="edit-name-btn" data-index="${i}" aria-label="עריכת שם הבדיקה">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+      `;
+    }
+
+    function loadSaved() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch { return {}; }
+    }
+
+    function saveDone(index, val) {
+      const saved = loadSaved();
+      saved[index] = val;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    }
+
+    function applySaved() {
+      const saved = loadSaved();
+      visits.forEach((v, i) => {
+        if (saved[i] !== undefined) v.done = saved[i];
+      });
+    }
+
+    function applyDoneUpToWeek() {
+      visits.forEach((v, i) => {
+        if (v.postpartum) return;
+        const weeks = parseWeeks(v.weeks);
+        if (weeks && weeks.max <= DONE_UP_TO_WEEK) {
+          v.done = true;
+          if (!v.doneDate && v.to) v.doneDate = v.to;
+          saveDone(i, true);
+        }
+      });
+    }
+
+    function renderTimeline() {
+      const timeline = document.getElementById('timeline');
+      let lastTrimester = '';
+
+      visits.forEach((v, i) => {
+        if (v.trimester !== lastTrimester) {
+          lastTrimester = v.trimester;
+          const label = document.createElement('div');
+          label.className = 'trimester-label' + (v.trimester === 'postpartum' ? ' postpartum' : '');
+          label.innerHTML = `<span>${trimesterLabels[v.trimester]}</span>`;
+          timeline.appendChild(label);
+        }
+
+        const weeks = parseWeeks(v.weeks);
+        const current = !v.postpartum && isCurrent(weeks);
+        const past = !v.done && !v.postpartum && isPast(weeks, v.to);
+
+        const el = document.createElement('article');
+        el.className = 'visit' +
+          (v.done ? ' done' : '') +
+          (current ? ' current' : '') +
+          (v.postpartum ? ' postpartum' : '');
+        el.dataset.index = i;
+        el.dataset.filter = v.postpartum ? 'postpartum' : (v.done ? 'done' : (current ? 'current' : 'pending'));
+        el.dataset.search = getSearchText(v);
+
+        const dateStr = v.from && v.to
+          ? `${v.from} — ${v.to}`
+          : 'לאחר הלידה';
+
+        let statusHtml = '';
+        if (v.done) {
+          statusHtml = `<span class="status-badge done">✓ בוצע</span>`;
+          if (v.doneDate) statusHtml += `<span class="done-date">ב-${v.doneDate}</span>`;
+        } else if (current) {
+          statusHtml = `<span class="status-badge current">● עכשיו</span>`;
+        } else if (past) {
+          statusHtml = `<span class="status-badge pending">לתיאום</span>`;
+        } else {
+          statusHtml = `<span class="status-badge pending">ממתין</span>`;
+        }
+
+        el.innerHTML = `
+          <div class="visit-card">
+            <div class="visit-header">
+              ${renderVisitName(v, i)}
+              <span class="visit-weeks">שבוע ${v.weeks}</span>
+            </div>
+            <p class="visit-purpose">${v.purpose}</p>
+            <div class="visit-meta">
+              <span class="visit-date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                ${dateStr}
+              </span>
+              ${statusHtml}
+              <button class="toggle-btn" data-index="${i}">${v.done ? 'בטל סימון' : 'סמן כבוצע'}</button>
+            </div>
+          </div>
+        `;
+
+        timeline.appendChild(el);
+      });
+    }
+
+    function updateStats() {
+      const done = visits.filter(v => v.done).length;
+      const pending = visits.filter(v => !v.done).length;
+      document.getElementById('doneCount').textContent = done;
+      document.getElementById('pendingCount').textContent = pending;
+      document.getElementById('totalCount').textContent = visits.length;
+
+      const week = getCurrentWeek();
+      document.getElementById('weekDisplay').textContent = week;
+
+      const progress = Math.min(week / 40, 1);
+      const ring = document.getElementById('progressRing');
+      const circumference = 2 * Math.PI * 60;
+      ring.style.strokeDasharray = circumference;
+      ring.style.strokeDashoffset = circumference * (1 - progress);
+    }
+
+    function matchesCategory(filter, visitEl) {
+      const f = visitEl.dataset.filter;
+      if (filter === 'all') return true;
+      if (filter === 'current') return f === 'current';
+      if (filter === 'pending') return f === 'pending' || f === 'current';
+      if (filter === 'done') return f === 'done';
+      if (filter === 'postpartum') return f === 'postpartum';
+      return true;
+    }
+
+    function updateTrimesterVisibility() {
+      document.querySelectorAll('.trimester-label').forEach(label => {
+        let next = label.nextElementSibling;
+        let hasVisible = false;
+        while (next && !next.classList.contains('trimester-label')) {
+          if (next.classList.contains('visit') && !next.classList.contains('hidden')) hasVisible = true;
+          next = next.nextElementSibling;
+        }
+        label.style.display = hasVisible ? '' : 'none';
+      });
+    }
+
+    function applyFilters() {
+      const q = searchQuery.trim().toLowerCase();
+      let visibleCount = 0;
+
+      document.querySelectorAll('.visit').forEach(v => {
+        const catMatch = matchesCategory(activeFilter, v);
+        const searchMatch = !q || (v.dataset.search || '').includes(q);
+        const show = catMatch && searchMatch;
+        v.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
+      });
+
+      updateTrimesterVisibility();
+
+      const noResults = document.getElementById('noResults');
+      const timeline = document.getElementById('timeline');
+      const showEmpty = visibleCount === 0;
+      noResults.classList.toggle('visible', showEmpty);
+      timeline.style.display = showEmpty ? 'none' : '';
+
+      const meta = document.getElementById('searchMeta');
+      if (q) {
+        meta.textContent = visibleCount
+          ? `${visibleCount} תוצאות ל"${searchQuery.trim()}"`
+          : `אין תוצאות ל"${searchQuery.trim()}"`;
+      } else {
+        meta.textContent = '';
+      }
+    }
+
+    function setupFilters() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          applyFilters();
+        });
+      });
+    }
+
+    function setupSearch() {
+      const input = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('searchClear');
+
+      input.addEventListener('input', () => {
+        searchQuery = input.value;
+        clearBtn.classList.toggle('visible', searchQuery.length > 0);
+        applyFilters();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        searchQuery = '';
+        clearBtn.classList.remove('visible');
+        input.focus();
+        applyFilters();
+      });
+    }
+
+    function setupNameEdit() {
+      const timeline = document.getElementById('timeline');
+      let activeInput = null;
+
+      function finishEdit(save) {
+        if (!activeInput) return;
+        const input = activeInput;
+        activeInput = null;
+        const visitEl = input.closest('.visit');
+        const i = parseInt(input.dataset.index);
+        const value = input.value.trim();
+
+        if (save && value) {
+          visits[i].name = value;
+          if (value === visits[i].defaultName) removeSavedName(i);
+          else saveName(i, value);
+        } else if (save && !value) {
+          visits[i].name = visits[i].defaultName;
+          removeSavedName(i);
+        }
+
+        const tpl = document.createElement('div');
+        tpl.innerHTML = renderVisitName(visits[i], i).trim();
+        input.replaceWith(tpl.firstElementChild);
+        updateVisitDataset(visitEl, i);
+        applyFilters();
+      }
+
+      function startEdit(index) {
+        if (activeInput) finishEdit(true);
+
+        const nameEl = timeline.querySelector(`.visit-name[data-index="${index}"]`);
+        if (!nameEl) return;
+
+        const wrap = nameEl.closest('.visit-name-wrap');
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'visit-name-input';
+        input.value = visits[index].name;
+        input.dataset.index = index;
+        input.setAttribute('aria-label', 'עריכת שם הבדיקה');
+        let canceled = false;
+
+        wrap.replaceWith(input);
+        activeInput = input;
+        input.focus();
+        input.select();
+
+        input.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            finishEdit(true);
+          }
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            canceled = true;
+            const i = parseInt(input.dataset.index);
+            const tpl = document.createElement('div');
+            tpl.innerHTML = renderVisitName(visits[i], i).trim();
+            input.replaceWith(tpl.firstElementChild);
+            activeInput = null;
+          }
+        });
+
+        input.addEventListener('blur', () => {
+          if (canceled) return;
+          finishEdit(true);
+        });
+      }
+
+      timeline.addEventListener('click', e => {
+        const editBtn = e.target.closest('.edit-name-btn');
+        const nameEl = e.target.closest('.visit-name');
+        if (editBtn) {
+          e.preventDefault();
+          startEdit(parseInt(editBtn.dataset.index));
+        } else if (nameEl) {
+          startEdit(parseInt(nameEl.dataset.index));
+        }
+      });
+    }
+
+    function setupToggle() {
+      document.getElementById('timeline').addEventListener('click', e => {
+        const btn = e.target.closest('.toggle-btn');
+        if (!btn) return;
+        const i = parseInt(btn.dataset.index);
+        visits[i].done = !visits[i].done;
+        saveDone(i, visits[i].done);
+
+        const visitEl = btn.closest('.visit');
+        visitEl.classList.toggle('done', visits[i].done);
+        visitEl.classList.toggle('current', !visits[i].done && !visits[i].postpartum && isCurrent(parseWeeks(visits[i].weeks)));
+        updateVisitDataset(visitEl, i);
+
+        const meta = visitEl.querySelector('.visit-meta');
+        const existing = meta.querySelectorAll('.status-badge, .done-date');
+        existing.forEach(el => el.remove());
+
+        const toggleBtn = meta.querySelector('.toggle-btn');
+        if (visits[i].done) {
+          toggleBtn.insertAdjacentHTML('beforebegin', `<span class="status-badge done">✓ בוצע</span>`);
+          btn.textContent = 'בטל סימון';
+        } else {
+          const weeks = parseWeeks(visits[i].weeks);
+          const current = !visits[i].postpartum && isCurrent(weeks);
+          toggleBtn.insertAdjacentHTML('beforebegin', current
+            ? `<span class="status-badge current">● עכשיו</span>`
+            : `<span class="status-badge pending">ממתין</span>`);
+          btn.textContent = 'סמן כבוצע';
+        }
+        updateStats();
+        applyFilters();
+      });
+    }
+
+    function setupScrollReveal() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.visit, .trimester-label').forEach(el => observer.observe(el));
+    }
+
+    applySavedNames();
+    applySaved();
+    applyDoneUpToWeek();
+    renderTimeline();
+    updateStats();
+    setupFilters();
+    setupSearch();
+    setupNameEdit();
+    setupToggle();
+    setupScrollReveal();
+
+    requestAnimationFrame(() => {
+      setTimeout(updateStats, 100);
+    });
+  </script>
+</body>
+</html>
